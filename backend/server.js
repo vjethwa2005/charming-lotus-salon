@@ -1,6 +1,8 @@
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+const connectDB = require("./db");
 
 const app = express();
 
@@ -9,15 +11,19 @@ app.use(cors({
 }));
 
 app.use(express.json());
+const serviceRoutes = require("./routes/servicesRoutes");
+app.use("/api/services", serviceRoutes);
 
-const PORT = process.env.PORT || 5000;
+const PORT = 5000;
 
-app.get("/", (req, res) => {
+app.get("/", async (req,res)=>{
   res.json({
-    message: "Lotus Beauty Parlour API is running 🌸",
-  });
-});
+    message: "Love from backdoor"
+  })
+})
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} =>`);
+  });
 });
