@@ -12,7 +12,11 @@ app.use(cors({
 
 app.use(express.json());
 const serviceRoutes = require("./routes/servicesRoutes");
+const userRoutes = require("./routes/userRoutes");
+const appointmentsRoutes = require("./routes/appointmentsRoutes")
 app.use("/api/services", serviceRoutes);
+app.use("/api/user", userRoutes);
+app.use("/api/appointments", appointmentsRoutes)
 
 const PORT = 5000;
 
