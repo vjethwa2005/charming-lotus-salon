@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-lotus-background:#57160s;
+  --color-lotus-pink: #f4cbcb;
+  --color-lotus-brown: #944440;
+  --color-lotus-dark: #310a08;
+  --color-lotus-light: #e3dcdc;
+
+  --font-playfair: "Playfair Display", serif;
+  --font-abril: "Abril Fatface", serif;
+}
+@layer base {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #57160d;
+  font-family: "Playfair Display", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
