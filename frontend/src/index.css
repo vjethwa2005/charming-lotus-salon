@@ -9,6 +9,9 @@
   --color-lotus-dark: #310a08;
   --color-lotus-light: #e3dcdc;
 
+  --shadow-lotus:0px 25px 30px 15px #57150d;
+  --text-shadow-lotus:0px 10px 15px #310a08;
+
   --font-playfair: "Playfair Display", serif;
   --font-abril: "Abril Fatface", serif;
 }
