@@ -6,10 +6,13 @@ const AppointmentSchema = new mongoose.Schema(
       type:mongoose.Schema.Types.ObjectId,
       ref:"User"
     },
-    service:{
-      type:mongoose.Schema.Types.ObjectId,
-      ref:"Service"
-    },
+      services: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Service",
+      required: true
+    }
+  ],
     date: {
       type: String,
       required: true,
