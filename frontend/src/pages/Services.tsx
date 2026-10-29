@@ -55,6 +55,16 @@ const categories = [
     image:
       "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85",
   },
+  {
+    key: "threading & waxing",
+    title: "Waxing",
+    number: "05",
+    tagline: "For a Fresh Start",
+    description:
+      "Sometimes you need to cut those grass down.",
+    image:
+      "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85",
+  },
 ];
 
 const container = {
@@ -115,10 +125,14 @@ const Services = () => {
     fetchServices();
   }, []);
 
+  
+
   const filteredServices = services.filter(
     (service) =>
       service.category?.toLowerCase() === selectedCategory &&
-      service.isActive
+      service.isActive,
+      
+
   );
 
   const openCategory = (category: string) => {

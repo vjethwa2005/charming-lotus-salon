@@ -44,7 +44,7 @@ return (
         <motion.h1
           initial={{ opacity: 0, y: 35, filter:"blur(20px)"}}
           whileInView={{ opacity: 1, y: 0, filter:"blur(0px)"}}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
           
         className="font-abril text-5xl text-lotus-pink text-shadow-lotus sm:text-6xl lg:text-7xl">
@@ -54,7 +54,7 @@ return (
         <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.30 }}
+        viewport={{ once: true, amount: 0.30 }}
         variants={container} 
         className="mt-8 space-y-5">
           <motion.h2 
