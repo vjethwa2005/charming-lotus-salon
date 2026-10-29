@@ -9,6 +9,7 @@ import Appointments from "./pages/Appointments";
 import Contact from "./pages/ContactUs";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+import MyAppointments from "./pages/MyAppointments";
 import Profile from "./pages/Profile";
 import Register from "./pages/Register";
 import Services from "./pages/Services";
@@ -25,7 +26,8 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/appointments" element={<Appointments />} />
+          <Route path="/appointments/book" element={<Appointments />} />
+          <Route path="/appointments" element={<MyAppointments />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/admin" element={<Admin />} />
         </Route>

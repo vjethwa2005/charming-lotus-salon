@@ -1,5 +1,7 @@
 import { Outlet } from "react-router-dom";
+import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+
 
 const MainLayout = () => {
   return (
@@ -10,7 +12,7 @@ const MainLayout = () => {
         <Outlet />
       </main>
 
-      <footer>Footer</footer>
+      <Footer />
     </>
   );
 };

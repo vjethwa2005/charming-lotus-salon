@@ -6,6 +6,7 @@ const {
   getOneAppointment,
   createAppointment,
   updateAppointment,
+  updateAppointmentByAdmin,
   deleteAppointment,
 } = require("../controllers/AppointmentController");
 
@@ -16,10 +17,11 @@ router.get("/", authMiddleware, getAllAppointments);
 
 router.get("/:id", authMiddleware, getOneAppointment);
 
-router.post("/", authMiddleware, createAppointment);
+router.post("/book", authMiddleware, createAppointment);
 
-router.patch("/:id",authMiddleware,adminMiddleware ,updateAppointment);
+router.patch("/:id",authMiddleware, updateAppointment);
+router.patch("/admin/:id",authMiddleware, adminMiddleware, updateAppointmentByAdmin);
 
-router.delete("/:id", authMiddleware, deleteAppointment);
+router.delete("/:id", authMiddleware,adminMiddleware,deleteAppointment);
 
 module.exports = router;
