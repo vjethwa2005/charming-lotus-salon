@@ -23,6 +23,7 @@
 body {
   background-color: #57160d;
   font-family: "Playfair Display", serif;
+  overflow-x: hidden;
 }
 
 html {

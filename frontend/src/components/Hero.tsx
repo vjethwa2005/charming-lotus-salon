@@ -31,7 +31,7 @@ const item = {
   return (
     <section
       id="home"
-      className=" relative isolate flex min-h-screen items-center justify-center gap-8 px-8 mt-[-40px]">
+      className=" relative isolate flex min-h-screen items-center justify-center gap-8 px-8 mt-[-40px] overflow-x-hidden">
       
       <div className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
       <motion.div
