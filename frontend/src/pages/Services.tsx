@@ -16,7 +16,7 @@ interface Service {
 
 const categories = [
   {
-    key: "facial",
+    key: "skin",
     title: "FACIALS",
     number: "01",
     tagline: "Reveal Your Natural Glow",
@@ -145,7 +145,7 @@ const Services = () => {
       className="relative isolate w-full scroll-mt-24"
     >
       {/* Background glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10">
         <motion.div
           animate={{
             x: [0, 25, 0],

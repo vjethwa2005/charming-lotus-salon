@@ -1,4 +1,5 @@
 
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { toast, Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -61,11 +62,53 @@ const MyAppointments = () => {
     getAppointments();
   }, [navigate]);
 
+  const container = {
+  initial: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const item = {
+  initial: {
+    opacity: 0,
+    y: 10,
+    filter: "blur(10px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+};
+
   return (
     <>
       <Toaster />
 
       <div className="mx-auto mt-10 w-full max-w-5xl space-y-8 px-4 py-8 sm:px-8">
+
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <motion.div
+          animate={{
+            x: [0, 25, 0],
+            y: [0, -20, 0],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-0 top-20 h-[400px] w-[400px] rounded-full bg-orange-500/60 blur-[120px]"
+        />
+      </div>
         <h1 className="font-abril text-3xl text-lotus-pink">
           My Appointments
         </h1>
@@ -88,31 +131,37 @@ const MyAppointments = () => {
           <div className="space-y-5">
             
 {appointments.map((appointment) => (
-  <div
+  <motion.div
+  initial="initial"
+      whileInView="visible"
+      viewport={{once:true,amount:0.30}}
+      variants={container} 
     key={appointment._id}
     className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
   >
     {/* Header: Date, time and status */}
-    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
+    <motion.div
+      variants={item} 
+    className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="rounded-full border border-lotus-pink/30 bg-lotus-pink/10 px-4 py-2 text-sm text-lotus-pink">
+        <motion.div variants={item} className="rounded-full border border-lotus-pink/30 bg-lotus-pink/10 px-4 py-2 text-sm text-lotus-pink">
           <span className="mr-2">DATE</span>
           {appointment.date}
-        </div>
+        </motion.div>
 
-        <div className="rounded-full border border-lotus-pink/30 bg-lotus-pink/10 px-4 py-2 text-sm text-lotus-pink">
+        <motion.div variants={item} className="rounded-full border border-lotus-pink/30 bg-lotus-pink/10 px-4 py-2 text-sm text-lotus-pink">
           <span className="mr-2">TIME</span>
           {appointment.time}
-        </div>
+        </motion.div>
       </div>
 
-      <span className="rounded-full bg-lotus-pink px-4 py-2 text-sm capitalize text-lotus-dark">
+      <motion.span variants={item} className="rounded-full bg-lotus-pink px-4 py-2 text-sm capitalize text-lotus-dark">
         {appointment.status}
-      </span>
-    </div>
+      </motion.span>
+    </motion.div>
 
     {/* Services section */}
-    <div className="space-y-5 px-5 py-6 sm:px-7">
+    <motion.div variants={item} className="space-y-5 px-5 py-6 sm:px-7">
       <h2 className="font-abril text-2xl tracking-wide text-lotus-pink sm:text-3xl">
         SERVICES
       </h2>
@@ -167,8 +216,8 @@ const MyAppointments = () => {
           </div>
         )}
       </div>
-    </div>
-  </div>
+    </motion.div>
+  </motion.div>
 ))}
 
           </div>
