@@ -4,7 +4,7 @@ A full-stack salon website developed for Charming Lotus Salon to establish an on
 
 ## Live Website
 
-[Visit Charming Lotus Salon](YOUR_VERCEL_FRONTEND_URL)
+[Visit Charming Lotus Salon](https://charming-lotus-salon.vercel.app/#home)
 
 ## Features
 
