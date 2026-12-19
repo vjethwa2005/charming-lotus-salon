@@ -1,6 +1,5 @@
-
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -9,6 +8,13 @@ type Service = {
   name: string;
   price: number;
   duration: number;
+};
+
+type AppointmentDraft = {
+  serviceIds: string[];
+  date: string;
+  time: string;
+  notes: string;
 };
 
 const Appointments = () => {
@@ -28,6 +34,8 @@ const Appointments = () => {
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [slotError, setSlotError] = useState("");
 
+  const restoredAppointment = useRef(false);
+  const pendingTime = useRef("");
 
   const totalCost = selectedServices.reduce(
     (total, service) => total + service.price,
@@ -39,7 +47,6 @@ const Appointments = () => {
     0
   );
 
-  // A stable comma-separated list for the availability request.
   const selectedServiceIds = selectedServices
     .map((service) => service._id)
     .join(",");
@@ -48,6 +55,7 @@ const Appointments = () => {
     service.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Fetch services.
   useEffect(() => {
     const getServices = async () => {
       try {
@@ -72,13 +80,44 @@ const Appointments = () => {
     getServices();
   }, []);
 
-  // Fetch available appointment times whenever the date or services change.
+  // Restore appointment details after returning from login.
   useEffect(() => {
-    setTime("");
+    if (loadingServices || restoredAppointment.current) return;
+
+    const savedAppointment = sessionStorage.getItem("pendingAppointment");
+
+    if (!savedAppointment) return;
+
+    try {
+      const draft: AppointmentDraft = JSON.parse(savedAppointment);
+
+      const restoredServices = services.filter((service) =>
+        draft.serviceIds.includes(service._id)
+      );
+
+      setSelectedServices(restoredServices);
+      setDate(draft.date || "");
+      setNotes(draft.notes || "");
+
+      pendingTime.current = draft.time || "";
+      restoredAppointment.current = true;
+
+      if (restoredServices.length !== draft.serviceIds.length) {
+        toast.error("Some previously selected services are no longer available.");
+      }
+    } catch (error) {
+      console.error("Could not restore appointment:", error);
+      sessionStorage.removeItem("pendingAppointment");
+    }
+  }, [loadingServices, services]);
+
+  // Fetch available appointment times whenever date or services change.
+  useEffect(() => {
     setAvailableSlots([]);
     setSlotError("");
 
     if (!date || !selectedServiceIds) {
+      setTime("");
       setLoadingSlots(false);
       return;
     }
@@ -88,6 +127,7 @@ const Appointments = () => {
     const getAvailableSlots = async () => {
       try {
         setLoadingSlots(true);
+        setTime("");
 
         const response = await fetch(
           `https://charming-lotus-salon.onrender.com/api/appointments/availability?date=${encodeURIComponent(
@@ -107,7 +147,23 @@ const Appointments = () => {
           throw new Error(data.message || "Failed to fetch available times.");
         }
 
-        setAvailableSlots(data.availableSlots || []);
+        const slots = data.availableSlots || [];
+
+        setAvailableSlots(slots);
+
+        // Restore the previously selected time if it is still available.
+        if (pendingTime.current) {
+          if (slots.includes(pendingTime.current)) {
+            setTime(pendingTime.current);
+          } else {
+            toast.error(
+              "Your previous appointment time is no longer available. Please choose another."
+            );
+          }
+
+          pendingTime.current = "";
+          sessionStorage.removeItem("pendingAppointment");
+        }
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") {
           return;
@@ -134,15 +190,14 @@ const Appointments = () => {
   }, [date, selectedServiceIds]);
 
   const addService = (service: Service) => {
-  if (selectedServices.some((item) => item._id === service._id)) {
-    toast.error("This service is already selected!");
-    return;
-  }
+    if (selectedServices.some((item) => item._id === service._id)) {
+      toast.error("This service is already selected!");
+      return;
+    }
 
-  setSelectedServices((prev) => [...prev, service]);
-
-  toast.success(`${service.name} added!`);
-};
+    setSelectedServices((prev) => [...prev, service]);
+    toast.success(`${service.name} added!`);
+  };
 
   const removeService = (serviceId: string) => {
     setSelectedServices((prev) =>
@@ -170,8 +225,24 @@ const Appointments = () => {
     const savedUser = localStorage.getItem("user");
 
     if (!savedUser) {
+      const draft: AppointmentDraft = {
+        serviceIds: selectedServices.map((service) => service._id),
+        date,
+        time,
+        notes,
+      };
+
+      sessionStorage.setItem(
+        "pendingAppointment",
+        JSON.stringify(draft)
+      );
+
       toast.error("Please log in before booking.");
-      navigate("/login");
+
+      navigate("/login", {
+        state: { from: "/appointments/book" },
+      });
+
       return;
     }
 
@@ -201,16 +272,31 @@ const Appointments = () => {
 
       if (response.status === 401) {
         localStorage.removeItem("user");
+
+        sessionStorage.setItem(
+          "pendingAppointment",
+          JSON.stringify({
+            serviceIds: selectedServices.map((service) => service._id),
+            date,
+            time,
+            notes,
+          })
+        );
+
         toast.error("Session expired. Please log in again.");
-        navigate("/login");
+
+        navigate("/login", {
+          state: { from: "/appointments/book" },
+        });
+
         return;
       }
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to book appointment."
-        );
+        throw new Error(data.message || "Failed to book appointment.");
       }
+
+      sessionStorage.removeItem("pendingAppointment");
 
       toast.success("Appointment booked successfully!");
 
@@ -263,10 +349,7 @@ const Appointments = () => {
 
   return (
     <>
-      
-
       <div className="relative mx-auto mt-10 min-h-screen w-full max-w-5xl overflow-hidden px-4 py-10 sm:px-8">
-
         {/* Background glow */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <motion.div
@@ -316,10 +399,8 @@ const Appointments = () => {
 
         <form onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.15fr_0.85fr]">
-
             {/* LEFT SIDE */}
             <div className="space-y-7">
-
               {/* Services */}
               <motion.section
                 initial="initial"
@@ -483,7 +564,6 @@ const Appointments = () => {
 
             {/* RIGHT SIDE */}
             <div className="space-y-7">
-
               {/* Date and time */}
               <motion.section
                 initial="initial"
@@ -554,11 +634,16 @@ const Appointments = () => {
                     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
                       {availableSlots.map((slot) => {
                         const [hours, minutes] = slot.split(":").map(Number);
-                        const displayTime = new Date(2000, 0, 1, hours, minutes)
-                          .toLocaleTimeString("en-US", {
-                            hour: "numeric",
-                            minute: "2-digit",
-                          });
+                        const displayTime = new Date(
+                          2000,
+                          0,
+                          1,
+                          hours,
+                          minutes
+                        ).toLocaleTimeString("en-US", {
+                          hour: "numeric",
+                          minute: "2-digit",
+                        });
 
                         return (
                           <button
@@ -578,7 +663,8 @@ const Appointments = () => {
                     </div>
                   ) : (
                     <p className="mt-4 text-xs leading-6 text-lotus-light/60">
-                      No available times for this date. Please choose another date.
+                      No available times for this date. Please choose another
+                      date.
                     </p>
                   )}
                 </motion.div>
@@ -648,7 +734,9 @@ const Appointments = () => {
                 }
                 className="w-full rounded-full bg-lotus-pink px-6 py-4 font-playfair text-sm font-medium text-lotus-dark shadow-lg shadow-black/10 transition-colors hover:bg-lotus-light disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {booking ? "Booking Your Appointment..." : "Confirm Appointment"}
+                {booking
+                  ? "Booking Your Appointment..."
+                  : "Confirm Appointment"}
               </motion.button>
 
               <p className="text-center text-[11px] leading-6 text-lotus-light/50">

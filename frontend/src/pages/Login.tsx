@@ -1,7 +1,6 @@
-
 import { useState } from "react";
 import { toast } from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -9,6 +8,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -16,14 +16,17 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const response = await fetch("https://charming-lotus-salon.onrender.com/api/user/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
+      const response = await fetch(
+        "https://charming-lotus-salon.onrender.com/api/user/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({ email, password }),
+        }
+      );
 
       const data = await response.json();
 
@@ -38,10 +41,21 @@ const Login = () => {
       localStorage.setItem("user", JSON.stringify(data.user));
 
       toast.success("Welcome back!");
-      navigate("/");
+
+      const pendingAppointment = sessionStorage.getItem(
+        "pendingAppointment"
+      );
+
+      const destination = pendingAppointment
+        ? "/appointments/book"
+        : location.state?.from || "/";
+
+      navigate(destination, { replace: true });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "Something went wrong";
+        error instanceof Error
+          ? error.message
+          : "Something went wrong";
 
       toast.error(message);
     } finally {
