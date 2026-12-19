@@ -1,3 +1,4 @@
+import { Toaster } from "react-hot-toast";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import MainLayout from "./layouts/Mainlayout";
@@ -18,6 +19,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToHash />
+       <Toaster position="top-right" />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />

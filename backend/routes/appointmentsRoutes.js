@@ -4,6 +4,7 @@ const router = express.Router();
 const {
   getAllAppointments,
   getOneAppointment,
+  getAvailableSlots,
   createAppointment,
   updateAppointment,
   updateAppointmentByAdmin,
@@ -14,6 +15,7 @@ const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddlware");
 
 router.get("/", authMiddleware, getAllAppointments);
+router.get("/availability", getAvailableSlots);
 
 router.get("/:id", authMiddleware, getOneAppointment);
 

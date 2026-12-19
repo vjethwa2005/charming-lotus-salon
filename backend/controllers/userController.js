@@ -2,6 +2,14 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  path: "/",
+};
+
 const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -45,10 +53,7 @@ const loginUser = async (req, res) => {
       });
     }
 
-    const isMatch = await bcrypt.compare(
-      password,
-      existingUser.password
-    );
+    const isMatch = await bcrypt.compare(password, existingUser.password);
 
     if (!isMatch) {
       return res.status(400).json({
@@ -62,17 +67,19 @@ const loginUser = async (req, res) => {
         email: existingUser.email,
         role: existingUser.role,
       },
-      process.env.JWT_SECRET
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
     );
+
+    res.cookie("token", token, cookieOptions);
 
     res.status(200).json({
       message: "Login successful",
-      token: token,
-      user:{
-        _id:existingUser._id,
-        name:existingUser.name,
-        email:existingUser.email,
-        role:existingUser.role,
+      user: {
+        _id: existingUser._id,
+        name: existingUser.name,
+        email: existingUser.email,
+        role: existingUser.role,
       },
     });
   } catch (error) {
@@ -81,6 +88,19 @@ const loginUser = async (req, res) => {
       error: error.message,
     });
   }
+};
+
+const logoutUser = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    path: "/",
+  });
+
+  res.status(200).json({
+    message: "Logged out successfully",
+  });
 };
 
 const getProfile = async (req, res) => {
@@ -102,8 +122,25 @@ const getProfile = async (req, res) => {
   }
 };
 
+const getAllCustomers = async (req, res) => {
+  try {
+    const customers = await User.find({ role: "customer" })
+      .select("-password")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json(customers);
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch customers",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
+  logoutUser,
   getProfile,
+  getAllCustomers,
 };

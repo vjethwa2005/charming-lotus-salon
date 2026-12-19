@@ -10,38 +10,32 @@ const Login = () => {
 
   const navigate = useNavigate();
 
-
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
       setLoading(true);
 
-      const response = await fetch(
-        "http://localhost:5000/api/user/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email, password }),
-        }
-      );
+      const response = await fetch("http://localhost:5000/api/user/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ email, password }),
+      });
 
       const data = await response.json();
-      console.log(data);
-      
 
       if (!response.ok) {
         throw new Error(data.message || "Login failed");
       }
 
-      if (!data.token) {
-        throw new Error("The server did not return a login token.");
+      if (!data.user) {
+        throw new Error("The server did not return user details.");
       }
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user",JSON.stringify(data.user));
+      localStorage.setItem("user", JSON.stringify(data.user));
 
       toast.success("Welcome back!");
       navigate("/");
@@ -56,15 +50,16 @@ const Login = () => {
   };
 
   const inputClass =
-    "w-full rounded-xl bg-lotus-brown/20 px-4 py-3 text-lotus-light placeholder:text-lotus-light/60 outline-none transition-colors focus:bg-lotus-brown/30 focus:ring-1 focus:ring-lotus-pink/50";
+    "w-full min-w-0 rounded-xl bg-lotus-brown/20 px-4 py-3 text-lotus-light placeholder:text-lotus-light/60 outline-none transition-colors focus:bg-lotus-brown/30 focus:ring-1 focus:ring-lotus-pink/50";
 
   return (
-    <div className="flex min-h-[80vh] items-center mx-120 mt-10 px-4 py-10 md:mx-100">
+    <div className="flex min-h-[80vh] w-full items-center justify-center px-4 py-10 sm:px-6">
       <form
         onSubmit={handleLogin}
-        className="w-full max-w-md space-y-6 rounded-2xl bg-lotus-brown/15 p-6 sm:p-8">
+        className="w-full max-w-md space-y-6 rounded-2xl bg-lotus-brown/15 p-5 sm:p-8"
+      >
         <div className="space-y-2 text-center">
-          <h1 className="font-abril text-4xl text-lotus-pink">
+          <h1 className="font-abril text-3xl text-lotus-pink sm:text-4xl">
             Welcome Back
           </h1>
 
