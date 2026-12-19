@@ -110,7 +110,3 @@ Developed as a full-stack web application to improve the salon's online presence
 - Email and SMS appointment notifications.
 - Improved appointment availability management.
 - Admin analytics and reporting.
-
-## Author
-
-Developed by [Your Name]
