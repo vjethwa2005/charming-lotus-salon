@@ -1,6 +1,6 @@
-
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface Service {
   _id: string;
@@ -310,122 +310,115 @@ const Services = () => {
 
       {/* Existing services modal */}
      
-{selectedCategory && (
-  <div
-    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    onClick={() => setSelectedCategory(null)}
-  >
+{selectedCategory &&
+  createPortal(
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${selectedCategory} services`}
-      className="relative max-h-[85vh] w-full max-w-[650px] overflow-y-auto rounded-sm border border-lotus-dark/20 bg-lotus-pink p-7 shadow-2xl sm:p-10"
-      onClick={(event) => event.stopPropagation()}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      onClick={() => setSelectedCategory(null)}
     >
-      {/* Close button */}
-      <button
-        type="button"
-        onClick={() => setSelectedCategory(null)}
-        aria-label="Close services modal"
-        className="absolute right-5 top-4 flex h-9 w-9 cursor-pointer items-center justify-center text-3xl font-light text-lotus-dark transition-all duration-300 hover:rotate-90 hover:text-lotus-brown"
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${selectedCategory} services`}
+        className="relative max-h-[85vh] w-full max-w-[650px] overflow-y-auto rounded-sm border border-lotus-dark/20 bg-lotus-pink p-7 shadow-2xl sm:p-10"
+        onClick={(event) => event.stopPropagation()}
       >
-        ×
-      </button>
+        <button
+          type="button"
+          onClick={() => setSelectedCategory(null)}
+          aria-label="Close services modal"
+          className="absolute right-5 top-4 flex h-9 w-9 cursor-pointer items-center justify-center text-3xl font-light text-lotus-dark transition-all duration-300 hover:rotate-90 hover:text-lotus-brown"
+        >
+          ×
+        </button>
 
-      {/* Decorative top line */}
-      <div className="mx-auto mb-7 h-px w-12 bg-lotus-brown/60" />
+        <div className="mx-auto mb-7 h-px w-12 bg-lotus-brown/60" />
 
-      {/* Introductory label */}
-      <p className="mb-4 text-center text-[10px] tracking-[0.35em] text-lotus-brown">
-        DISCOVER YOUR NEXT TREATMENT
-      </p>
-
-      {/* Category heading */}
-      <h2 className="mb-3 text-center font-abril text-4xl text-lotus-dark sm:text-5xl">
-        {categories.find(
-          (category) => category.key === selectedCategory
-        )?.title ?? selectedCategory.toUpperCase()}
-      </h2>
-
-      <p className="mb-8 text-center font-playfair text-sm italic text-lotus-dark/70">
-        A little time, entirely for you.
-      </p>
-
-      {/* Bottom heading divider */}
-      <div className="mb-5 h-px w-full bg-lotus-dark/15" />
-
-      {/* Loading state */}
-      {loading ? (
-        <p className="py-10 text-center font-playfair text-lg text-lotus-dark">
-          Preparing your experience...
+        <p className="mb-4 text-center text-[10px] tracking-[0.35em] text-lotus-brown">
+          DISCOVER YOUR NEXT TREATMENT
         </p>
-      ) : error ? (
-        <p className="py-10 text-center text-sm text-red-800">
-          {error}
+
+        <h2 className="mb-3 text-center font-abril text-4xl text-lotus-dark sm:text-5xl">
+          {categories.find(
+            (category) => category.key === selectedCategory
+          )?.title ?? selectedCategory.toUpperCase()}
+        </h2>
+
+        <p className="mb-8 text-center font-playfair text-sm italic text-lotus-dark/70">
+          A little time, entirely for you.
         </p>
-      ) : filteredServices.length === 0 ? (
-        <p className="py-10 text-center font-playfair text-lg text-lotus-dark">
-          No services available in this category yet.
-        </p>
-      ) : (
-        <div>
-          {filteredServices.map((service, index) => (
-            <div
-              key={service._id}
-              className={`flex gap-4 py-5 ${
-                index !== filteredServices.length - 1
-                  ? "border-b border-lotus-dark/15"
-                  : ""
-              }`}
-            >
-              {/* Optional service image */}
-              {service.image && (
-                <img
-                  src={service.image}
-                  alt={service.name}
-                  className="h-24 w-24 shrink-0 object-cover sm:h-28 sm:w-28"
-                  onError={(event) => {
-                    event.currentTarget.style.display = "none";
-                  }}
-                />
-              )}
 
-              {/* Service details */}
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="font-playfair text-lg text-lotus-dark sm:text-xl">
-                    {service.name}
-                  </h3>
+        <div className="mb-5 h-px w-full bg-lotus-dark/15" />
 
-                  <p className="font-playfair text-lg text-lotus-brown">
-                    ₹{service.price}
-                  </p>
-                </div>
-
-                {service.description && (
-                  <p className="mt-2 text-sm leading-6 text-lotus-dark/80">
-                    {service.description}
-                  </p>
+        {loading ? (
+          <p className="py-10 text-center font-playfair text-lg text-lotus-dark">
+            Preparing your experience...
+          </p>
+        ) : error ? (
+          <p className="py-10 text-center text-sm text-red-800">
+            {error}
+          </p>
+        ) : filteredServices.length === 0 ? (
+          <p className="py-10 text-center font-playfair text-lg text-lotus-dark">
+            No services available in this category yet.
+          </p>
+        ) : (
+          <div>
+            {filteredServices.map((service, index) => (
+              <div
+                key={service._id}
+                className={`flex gap-4 py-5 ${
+                  index !== filteredServices.length - 1
+                    ? "border-b border-lotus-dark/15"
+                    : ""
+                }`}
+              >
+                {service.image && (
+                  <img
+                    src={service.image}
+                    alt={service.name}
+                    className="h-24 w-24 shrink-0 object-cover sm:h-28 sm:w-28"
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
                 )}
 
-                <p className="mt-3 text-[10px] tracking-[0.2em] text-lotus-dark/65">
-                  {service.duration} MINUTES
-                </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-playfair text-lg text-lotus-dark sm:text-xl">
+                      {service.name}
+                    </h3>
+
+                    <p className="font-playfair text-lg text-lotus-brown">
+                      ₹{service.price}
+                    </p>
+                  </div>
+
+                  {service.description && (
+                    <p className="mt-2 text-sm leading-6 text-lotus-dark/80">
+                      {service.description}
+                    </p>
+                  )}
+
+                  <p className="mt-3 text-[10px] tracking-[0.2em] text-lotus-dark/65">
+                    {service.duration} MINUTES
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
-      {/* Decorative bottom line */}
-      <div className="mx-auto mt-7 h-px w-12 bg-lotus-brown/60" />
+        <div className="mx-auto mt-7 h-px w-12 bg-lotus-brown/60" />
 
-      <p className="mt-4 text-center text-[9px] tracking-[0.3em] text-lotus-dark/60">
-        LOTUS · YOUR MOMENT OF BEAUTY
-      </p>
-    </div>
-  </div>
-)}
+        <p className="mt-4 text-center text-[9px] tracking-[0.3em] text-lotus-dark/60">
+          LOTUS · YOUR MOMENT OF BEAUTY
+        </p>
+      </div>
+    </div>,
+    document.body
+  )}
 
     </section>
   );
