@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { toast, Toaster } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 
 const ContactUs = () => {
   const [name, setName] = useState("");
@@ -79,7 +79,6 @@ const ContactUs = () => {
       id="contact"
       className="min-h-[80vh] px-5 py-10 text-lotus-light sm:px-8 sm:py-12"
     >
-      <Toaster position="top-right" />
 
       <div className="mx-auto max-w-6xl">
         {/* Heading */}

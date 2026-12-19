@@ -19,7 +19,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToHash />
-       <Toaster position="top-right" />
+       <Toaster position="bottom-center" />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />

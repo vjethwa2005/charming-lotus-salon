@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { toast, Toaster } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 type Service = {
@@ -134,16 +134,15 @@ const Appointments = () => {
   }, [date, selectedServiceIds]);
 
   const addService = (service: Service) => {
-    setSelectedServices((prev) => {
-      if (prev.some((item) => item._id === service._id)) {
-        toast.error("This service is already selected!");
-        return prev;
-      }
+  if (selectedServices.some((item) => item._id === service._id)) {
+    toast.error("This service is already selected!");
+    return;
+  }
 
-      toast.success(`${service.name} added!`);
-      return [...prev, service];
-    });
-  };
+  setSelectedServices((prev) => [...prev, service]);
+
+  toast.success(`${service.name} added!`);
+};
 
   const removeService = (serviceId: string) => {
     setSelectedServices((prev) =>
@@ -264,7 +263,7 @@ const Appointments = () => {
 
   return (
     <>
-      <Toaster position="bottom-center" reverseOrder={false} />
+      
 
       <div className="relative mx-auto mt-10 min-h-screen w-full max-w-5xl overflow-hidden px-4 py-10 sm:px-8">
 

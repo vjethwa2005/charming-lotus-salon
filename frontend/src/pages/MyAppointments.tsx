@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { toast, Toaster } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 type Appointment = {
@@ -92,7 +92,6 @@ const MyAppointments = () => {
 
   return (
     <>
-      <Toaster />
 
       <div className="mx-auto mt-10 w-full max-w-5xl space-y-8 px-4 py-8 sm:px-8">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

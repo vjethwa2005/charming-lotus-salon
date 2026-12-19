@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { toast, Toaster } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 type User = {
@@ -68,7 +68,6 @@ const Profile = () => {
 
   return (
     <>
-      <Toaster />
 
       <section className="relative min-h-screen w-full px-4 py-10 sm:px-10 sm:py-16 lg:px-16">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
