@@ -25,7 +25,7 @@ const Hero = () => {
       filter: "blur(0px)",
       transition: {
         duration: 1.2,
-        ease: "easeOut",
+        ease: "easeOut" as const,
       },
     },
   };
@@ -46,7 +46,7 @@ const Hero = () => {
           transition={{
             duration: 5,
             repeat: Infinity,
-            ease: "easeInOut",
+            ease: "easeInOut" as const,
           }}
           className="absolute -left-20 top-20 h-[500px] w-[500px] rounded-full bg-orange-500/80 blur-[100px]"
         />
@@ -60,7 +60,7 @@ const Hero = () => {
             alt="Lotus Beauty Parlour"
             initial={{ opacity: 0, filter: "blur(10px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" as const, }}
             className="relative z-10 h-full w-full rounded-[0px_0px_180px_180px] object-cover lg:h-[430px] lg:w-[340px]"
           />
         </div>

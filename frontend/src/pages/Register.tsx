@@ -12,51 +12,53 @@ const Register = () => {
   const navigate = useNavigate();
 
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  console.log("Register button clicked");
+    console.log("Register button clicked");
 
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    console.log("Sending registration request...");
+      console.log("Sending registration request...");
 
-    const response = await fetch("http://localhost:5000/api/user/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ name, email, password }),
-    });
+      const response = await fetch("https://charming-lotus-salon.onrender.com/api/user/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, password }),
+      });
 
-    console.log("Response received:", response.status);
+      console.log("Response received:", response.status);
 
-    const data = await response.json();
+      const data = await response.json();
 
-    console.log("Response data:", data);
+      console.log("Response data:", data);
 
-    if (!response.ok) {
-      throw new Error(data.message || "Register failed");
+      if (!response.ok) {
+        throw new Error(data.message || "Register failed");
+      }
+
+      console.log("Registration successful. Navigating...");
+
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      toast.success("Welcome to Lotus!");
+      navigate("/");
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Registration failed. Please try again.";
+
+      console.log(errorMessage);
+      toast.error(errorMessage);
+    } finally {
+      setLoading(false);
     }
-
-    console.log("Registration successful. Navigating...");
-
-    localStorage.setItem("user", JSON.stringify(data.user));
-
-    toast.success("Welcome to Lotus!");
-    navigate("/");
-
-  } catch (error) {
-    console.error("Registration error:", error);
-    console.log(error.message);
-
-
-    toast.error(error.message);
-
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   const inputClass =
     "w-full rounded-xl bg-lotus-brown/20 px-4 py-3 text-lotus-light placeholder:text-lotus-light/60 outline-none transition-colors focus:bg-lotus-brown/30 focus:ring-1 focus:ring-lotus-pink/50";

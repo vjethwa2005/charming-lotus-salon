@@ -3,17 +3,22 @@ import { motion } from "framer-motion";
 import { toast, Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+type User = {
+  name?: string;
+  email?: string;
+};
+
 const Profile = () => {
   const navigate = useNavigate();
 
   const savedUser = localStorage.getItem("user");
 
-  let user = {};
+  let user: User = {};
 
   try {
     user =
       savedUser && savedUser !== "undefined"
-        ? JSON.parse(savedUser)
+        ? (JSON.parse(savedUser) as User)
         : {};
   } catch (error) {
     console.error("Invalid user data:", error);
@@ -56,7 +61,7 @@ const Profile = () => {
       filter: "blur(0px)",
       transition: {
         duration: 0.7,
-        ease: "easeOut",
+        ease: "easeOut" as const,
       },
     },
   };
@@ -76,7 +81,7 @@ const Profile = () => {
             transition={{
               duration: 5,
               repeat: Infinity,
-              ease: "easeInOut",
+              ease: "easeInOut" as const,
             }}
             className="absolute -left-20 top-20 h-[500px] w-[500px] rounded-full bg-orange-500/50 blur-[100px]"
           />

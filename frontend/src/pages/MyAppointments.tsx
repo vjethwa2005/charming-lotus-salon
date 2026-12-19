@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { toast, Toaster } from "react-hot-toast";
@@ -84,7 +85,7 @@ const MyAppointments = () => {
       filter: "blur(0px)",
       transition: {
         duration: 0.7,
-        ease: "easeOut",
+        ease: "easeOut" as const,
       },
     },
   };
@@ -104,12 +105,15 @@ const MyAppointments = () => {
             transition={{
               duration: 8,
               repeat: Infinity,
-              ease: "easeInOut",
+              ease: "easeInOut" as const,
             }}
             className="absolute right-0 top-20 h-[400px] w-[400px] rounded-full bg-orange-500/60 blur-[120px]"
           />
         </div>
-        <h1 className="font-abril text-3xl text-lotus-pink">My Appointments</h1>
+
+        <h1 className="font-abril text-3xl text-lotus-pink">
+          My Appointments
+        </h1>
 
         {loading ? (
           <p className="text-lotus-light">Loading appointments...</p>
