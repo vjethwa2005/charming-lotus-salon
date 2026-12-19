@@ -133,7 +133,7 @@ const ContactUs = () => {
                   Call Us
                 </h3>
                 <p className="mt-1 text-sm text-lotus-light/70">
-                  +91 012 345 6789
+                  Demo - 9888901445
                 </p>
               </div>
             </motion.div>
@@ -172,7 +172,7 @@ const ContactUs = () => {
                   Visit Us
                 </h3>
                 <p className="mt-1 text-sm leading-6 text-lotus-light/70">
-                  Earth
+                  Near M.B park, Chikhli Road, Vyara
                 </p>
               </div>
             </motion.div>
