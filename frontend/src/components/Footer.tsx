@@ -4,7 +4,7 @@ const Footer = () => {
     line: "Beauty begins with you.",
     center: "You have it in you.",
     address: "Near M.B park, Chikhli Road, Vyara",
-    phone: "Demo - 9889560031",
+    phone: "Demo - 9888901445",
     time: "9:00 – 18:00",
     links: [
       { platform: "Instagram", url: "https://instagram.com/" },

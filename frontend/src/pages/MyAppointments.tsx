@@ -35,7 +35,7 @@ const MyAppointments = () => {
 
     const getAppointments = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/appointments", {
+        const response = await fetch("https://charming-lotus-salon.onrender.com/api/appointments", {
           method: "GET",
           credentials: "include",
         });

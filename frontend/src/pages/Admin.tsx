@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API = "https://charming-lotus-salon.onrender.com/ap";
+const API = "https://charming-lotus-salon.onrender.com/api";
 
 type Section = "overview" | "appointments" | "services" | "customers";
 

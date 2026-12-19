@@ -27,7 +27,7 @@ const Profile = () => {
 
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:5000/api/user/logout", {
+      await fetch("https://charming-lotus-salon.onrender.com/api/user/logout", {
         method: "POST",
         credentials: "include",
       });

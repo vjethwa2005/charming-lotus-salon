@@ -52,7 +52,7 @@ const Appointments = () => {
     const getServices = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/services"
+          "https://charming-lotus-salon.onrender.com/api/services"
         );
 
         if (!response.ok) {
@@ -90,7 +90,7 @@ const Appointments = () => {
         setLoadingSlots(true);
 
         const response = await fetch(
-          `http://localhost:5000/api/appointments/availability?date=${encodeURIComponent(
+          `https://charming-lotus-salon.onrender.com/api/appointments/availability?date=${encodeURIComponent(
             date
           )}&services=${encodeURIComponent(selectedServiceIds)}`,
           {
@@ -180,7 +180,7 @@ const Appointments = () => {
       setBooking(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/appointments/book",
+        "https://charming-lotus-salon.onrender.com/api/appointments/book",
         {
           method: "POST",
           headers: {
